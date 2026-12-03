@@ -1,0 +1,27 @@
+{
+  "name": "@local/dsh-voice-chat-local",
+  "version": "0.4.1-local.1",
+  "description": "豆包式语音对话：麦克风说话、转写插入/发送、回复朗读；ASR 走本机 SenseVoice。",
+  "type": "module",
+  "private": true,
+  "main": "./lib/index.js",
+  "exports": {
+    ".": "./lib/index.js",
+    "./client": "./lib/client.js",
+    "./package.json": "./package.json",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": ["lib", "cordis.patch.yml", "locale/*.json", "docs", "icon.svg", "README.md"],
+  "dependencies": {
+    "ws": "^8.21.3"
+  },
+  "dsh": {
+    "bundle": { "patch": "./cordis.patch.yml" },
+    "client": {
+      "platform": "web",
+      "inject": ["@deepseek-ai/dsh-client-runtime", "@deepseek-ai/dsh-client-ui-conversation"],
+      "immediately": true
+    }
+  }
+}
