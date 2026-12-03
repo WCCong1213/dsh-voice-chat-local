@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "本地语音对话",
+    "description": "在输入框旁提供豆包式语音按钮：说话后转写插入或发送到当前会话，AI 回复自动朗读；识别使用本机已下载的 SenseVoice。",
+    "detail": "docs/DETAIL.md"
+  }
+}
