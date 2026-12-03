@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Local voice chat",
+    "description": "Doubao-style microphone in the composer: speech to text is inserted or sent to the current session, and replies are read aloud. Recognition uses the local SenseVoice model already installed.",
+    "detail": "docs/DETAIL.md"
+  }
+}
