@@ -1,0 +1,20 @@
+# @local/dsh-voice-chat-local — 豆包式语音对话（本地 SenseVoice 转写 + Edge TTS 朗读）
+# 浏览器端通过 dsh.client manifest 自动发现；这里只挂载 Host 端。
+- insert:
+    - id: voice-chat-local
+      name: '@local/dsh-voice-chat-local'
+      config:
+        # 走本机 HTTP 路由 /dsh-voice-chat/stt，由 Host 调 speechToText（SenseVoice）
+        asrEngine: custom
+        asr:
+          custom:
+            baseUrl: http://127.0.0.1:1076
+            model: local-sensevoice
+            apiKey: local
+        # 豆包式：静音 2.5 秒自动结束并发送（设置里可关自动发送，仅插入输入框）
+        silenceMs: 2500
+        autoSend: true
+        # 朗读：Edge TTS 免费；如需关闭，左下角齿轮 → 语音对话 → 静音
+        ttsEngine: edge
+        voice: zh-CN-XiaoxiaoNeural
+        rate: '+10%'
